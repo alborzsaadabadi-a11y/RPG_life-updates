@@ -1,0 +1,208 @@
+# THE COMPUTERS' APPS, BUILT HERE (2026-12-20: "the link should include mac
+# and windows and in my e,periece for wi dows u have to download then extract
+# the zip folser").
+#
+# As the iPhone's (iphone.yml): the app repository is private and its own
+# builds stop on GitHub's billing, while this public repository's machines
+# are free. A cloud session writes the commit wanted into ios-build.txt (the
+# commit every app here is built from) and starts this by hand
+# (workflow_dispatch). Each job builds that commit as the app repository's
+# own workflow does (windows.yml, apple.yml: Windows' and Apple's music,
+# the Mac's Tamper Guard, its ad hoc signature, Windows' installer), puts the
+# downloads in this repository's release named after the platform (their
+# links never change; a Mac's zip is near the 100 MB a repository takes),
+# and records the build in update.json, which the app's update pop-up and
+# the friends' page read.
+#
+# Put here by tool/release/publish_update.py from the app's repository
+# (tool/release/builds_repo/desktop.yml): change it there.
+name: Mac and Windows builds
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 75
+    concurrency:
+      group: windows
+      cancel-in-progress: false
+    defaults:
+      run:
+        shell: bash
+    env:
+      PLATFORM: windows
+      PY: python
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: builds
+
+      - name: What to build
+        id: want
+        env:
+          HAS_TOKEN: ${{ secrets.SOURCE_TOKEN != '' }}
+        run: |
+          sha=$(sed -n 1p builds/ios-build.txt | tr -cd '0-9a-f')
+          if [ ${#sha} -ne 40 ]; then echo "::error::ios-build.txt's first line is not a whole commit."; exit 1; fi
+          echo "sha=$sha" >> "$GITHUB_OUTPUT"
+          built=$($PY -c "import json; print(json.load(open('builds/update.json', encoding='utf-8')).get('$PLATFORM', {}).get('build', '').split('.')[0])" 2>/dev/null || true)
+          if [ -n "$built" ] && [ "${sha#"$built"}" != "$sha" ]; then
+            echo "Commit $sha is already the $PLATFORM build: nothing to do."
+            echo "skip=1" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          if [ "$HAS_TOKEN" != "true" ]; then echo "::error::Add the SOURCE_TOKEN secret."; exit 1; fi
+
+      - uses: actions/checkout@v4
+        if: steps.want.outputs.skip != '1'
+        with:
+          repository: alborzsaadabadi-a11y/RPG_life
+          ref: ${{ steps.want.outputs.sha }}
+          token: ${{ secrets.SOURCE_TOKEN }}
+          path: src
+          persist-credentials: false
+
+      - uses: subosito/flutter-action@v2
+        if: steps.want.outputs.skip != '1'
+        with:
+          flutter-version: '3.47.7'
+          channel: stable
+          cache: true
+
+      # MUSIC WINDOWS CAN PLAY: no Ogg Vorbis there, so each .ogg gets an AAC
+      # .m4a beside it (lib/core/audio/music.dart, audioAsset).
+      - name: Music for Windows
+        if: steps.want.outputs.skip != '1'
+        shell: pwsh
+        working-directory: src
+        run: |
+          if (-not (Get-Command ffmpeg -ErrorAction SilentlyContinue)) {
+            choco install ffmpeg -y --no-progress | Out-Null
+            $env:PATH = "C:\ProgramData\chocolatey\bin;$env:PATH"
+          }
+          Get-ChildItem assets/audio/*.ogg | ForEach-Object {
+            $m4a = [IO.Path]::ChangeExtension($_.FullName, '.m4a')
+            ffmpeg -hide_banner -loglevel error -y -i $_.FullName -c:a aac -b:a 160k $m4a
+            if ($LASTEXITCODE -ne 0) { throw "could not convert $($_.Name)" }
+          }
+
+      - name: Build
+        if: steps.want.outputs.skip != '1'
+        working-directory: src
+        run: |
+          STAMP="$(git rev-parse --short HEAD).$(date -u '+%Y%m%d%H%M')"
+          echo "STAMP=$STAMP" >> "$GITHUB_ENV"
+          flutter pub get
+          flutter build windows --release --dart-define=RPG_BUILD=$STAMP
+
+      # The zip (extract it, then rpg_life.exe) and the installer (no
+      # extracting: it puts RPG Life in the Start menu, and a newer one
+      # installs over it).
+      - name: Package
+        if: steps.want.outputs.skip != '1'
+        shell: pwsh
+        working-directory: src
+        run: |
+          New-Item -ItemType Directory -Force -Path out | Out-Null
+          Compress-Archive -Path build\windows\x64\runner\Release\* -DestinationPath out\RPG-Life-Windows.zip -Force
+          choco install innosetup -y --no-progress | Out-Null
+          & "C:\Program Files (x86)\Inno Setup 6\ISCC.exe" windows\installer\rpg_life.iss
+          if ($LASTEXITCODE -ne 0) { throw 'the installer was not made' }
+          Get-ChildItem out
+
+      - name: Publish
+        if: steps.want.outputs.skip != '1'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          WANT: ${{ steps.want.outputs.sha }}
+          FILES: src/out/RPG-Life-Setup.exe src/out/RPG-Life-Windows.zip
+        run: bash builds/.github/publish_desktop.sh
+
+  mac:
+    runs-on: macos-latest
+    timeout-minutes: 75
+    concurrency:
+      group: macos
+      cancel-in-progress: false
+    env:
+      PLATFORM: macos
+      PY: python3
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: builds
+
+      - name: What to build
+        id: want
+        env:
+          HAS_TOKEN: ${{ secrets.SOURCE_TOKEN != '' }}
+        run: |
+          sha=$(sed -n 1p builds/ios-build.txt | tr -cd '0-9a-f')
+          if [ ${#sha} -ne 40 ]; then echo "::error::ios-build.txt's first line is not a whole commit."; exit 1; fi
+          echo "sha=$sha" >> "$GITHUB_OUTPUT"
+          built=$($PY -c "import json; print(json.load(open('builds/update.json', encoding='utf-8')).get('$PLATFORM', {}).get('build', '').split('.')[0])" 2>/dev/null || true)
+          if [ -n "$built" ] && [ "${sha#"$built"}" != "$sha" ]; then
+            echo "Commit $sha is already the $PLATFORM build: nothing to do."
+            echo "skip=1" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          if [ "$HAS_TOKEN" != "true" ]; then echo "::error::Add the SOURCE_TOKEN secret."; exit 1; fi
+
+      - uses: actions/checkout@v4
+        if: steps.want.outputs.skip != '1'
+        with:
+          repository: alborzsaadabadi-a11y/RPG_life
+          ref: ${{ steps.want.outputs.sha }}
+          token: ${{ secrets.SOURCE_TOKEN }}
+          path: src
+          persist-credentials: false
+
+      - uses: subosito/flutter-action@v2
+        if: steps.want.outputs.skip != '1'
+        with:
+          flutter-version: '3.47.7'
+          channel: stable
+          cache: true
+
+      # MUSIC APPLE CAN PLAY: no Ogg Vorbis in AVFoundation, so each .ogg
+      # gets an AAC .m4a beside it.
+      - name: Music for Apple
+        if: steps.want.outputs.skip != '1'
+        working-directory: src
+        run: |
+          brew install ffmpeg >/dev/null
+          for f in assets/audio/*.ogg; do
+            ffmpeg -hide_banner -loglevel error -y -i "$f" -c:a aac -b:a 160k "${f%.ogg}.m4a"
+          done
+
+      # THE MAC'S TAMPER GUARD (macos/shield/shield_mac.cpp), put inside the
+      # app, then the app signed again ad hoc (no Apple programme), zipped.
+      - name: Build
+        if: steps.want.outputs.skip != '1'
+        working-directory: src
+        run: |
+          STAMP="$(git rev-parse --short HEAD).$(date -u '+%Y%m%d%H%M')"
+          echo "STAMP=$STAMP" >> "$GITHUB_ENV"
+          flutter pub get
+          clang++ -std=c++17 -O2 -mmacosx-version-min=10.15 -arch arm64 -arch x86_64 -o rpg_shield macos/shield/shield_mac.cpp
+          flutter build macos --release --dart-define=RPG_BUILD=$STAMP
+          APP=$(ls -d build/macos/Build/Products/Release/*.app | head -1)
+          cp rpg_shield "$APP/Contents/Resources/rpg_shield"
+          codesign --force --deep --preserve-metadata=entitlements --sign - "$APP"
+          codesign --verify --deep "$APP"
+          mkdir -p out
+          ditto -c -k --keepParent "$APP" out/RPG-Life-Mac.zip
+          ls -lh out
+
+      - name: Publish
+        if: steps.want.outputs.skip != '1'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          WANT: ${{ steps.want.outputs.sha }}
+          FILES: src/out/RPG-Life-Mac.zip
+        run: bash builds/.github/publish_desktop.sh

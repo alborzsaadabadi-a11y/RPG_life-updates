@@ -1,0 +1,56 @@
+{
+  "build": "d0b0f32.202612210123",
+  "label": "21 Dec 01:23 UTC · d0b0f32",
+  "notes": "Goal trees: finish one and start another. A tidier General page, roomier hexagons, a new icon, a calmer start, and smaller Harley and Luna in the shop.",
+  "android": {
+    "arm64-v8a": {
+      "path": "android/202612210123/rpg-life.apk",
+      "size": 65776778,
+      "sha256": "7e61232ecf9aee990db772366f6f89f0e107ce7ef6542d1b04b1e2b49724e5d0"
+    },
+    "armeabi-v7a": {
+      "path": "android/202612210123/rpg-life-older-phones.apk",
+      "size": 64235258,
+      "sha256": "fba5dde0c5ed0e2fda2c639ef9865d7f1224410e238c985352d7dbb7c2ac3439"
+    }
+  },
+  "ios": {
+    "build": "a682f10.202612210056",
+    "label": "21 Dec 00:56 UTC · a682f10",
+    "notes": "Multiplayer games have their own battle music: a count that lands on GO, a darker, faster fight, and a final that takes over at the end.",
+    "ipa": {
+      "path": "ios/202612210056/RPG-Life-iPhone.ipa",
+      "size": 82998186,
+      "sha256": "c3ac237f0e81a58e29612bde5d9bb3bd28932e328b2587945f9c595bac81a5e3"
+    }
+  },
+  "windows": {
+    "build": "a682f10.202612210057",
+    "label": "21 Dec 00:57 UTC · a682f10",
+    "notes": "Multiplayer games have their own battle music: a count that lands on GO, a darker, faster fight, and a final that takes over at the end.",
+    "files": {
+      "RPG-Life-Setup.exe": {
+        "url": "https://github.com/alborzsaadabadi-a11y/RPG_life-updates/releases/download/windows/RPG-Life-Setup.exe",
+        "size": 74551621,
+        "sha256": "37880a224d7ee8d27b66df2b0604cd83ccef34a37b6a0343937867befbc15fd6"
+      },
+      "RPG-Life-Windows.zip": {
+        "url": "https://github.com/alborzsaadabadi-a11y/RPG_life-updates/releases/download/windows/RPG-Life-Windows.zip",
+        "size": 91153540,
+        "sha256": "b25c26f12acb6aab0fc826edf2f016f3de20e04f2fb85e7be8dce72f714c31f5"
+      }
+    }
+  },
+  "macos": {
+    "build": "a682f10.202612210056",
+    "label": "21 Dec 00:56 UTC · a682f10",
+    "notes": "Multiplayer games have their own battle music: a count that lands on GO, a darker, faster fight, and a final that takes over at the end.",
+    "files": {
+      "RPG-Life-Mac.zip": {
+        "url": "https://github.com/alborzsaadabadi-a11y/RPG_life-updates/releases/download/macos/RPG-Life-Mac.zip",
+        "size": 104570953,
+        "sha256": "af73f8f32a1681d8b73599023b8551cfb37d7b6f5bbdce65af19ba7bca711c78"
+      }
+    }
+  }
+}

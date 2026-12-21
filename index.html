@@ -1,0 +1,167 @@
+<!doctype html>
+<!--
+  THE PAGE A FRIEND IS SENT (2026-12-20: "i ned to send it ti a fruend and it
+  should br duper supet simple"). One link for any phone: it reads
+  update.json beside it and shows that phone's steps first, with one button.
+  Put in the builds repository by tool/release/publish_update.py from the
+  app's repository (tool/release/builds_repo/index.html): change it there.
+  GitHub Pages serves it; nothing else is loaded from anywhere.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Get RPG Life</title>
+<style>
+  :root { --bg: #05070f; --panel: #0d1235; --panel2: #14205a; --primary: #00d4ff; --text: #eef3ff; --dim: #9aa8d6; }
+  * { box-sizing: border-box; }
+  /* The dark all the way down, however long the page: a phone's browser
+     does not hold a "fixed" background, and below it showed white. */
+  html { background: var(--bg); }
+  body { margin: 0; min-height: 100vh; background: radial-gradient(circle at 50% 0, #14205a 0, transparent 640px) no-repeat; color: var(--text);
+    font: 17px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+  main { max-width: 520px; margin: 0 auto; padding: 28px 16px 48px; }
+  h1 { font-size: 34px; letter-spacing: 1px; margin: 0; }
+  .sub { color: var(--dim); margin: 4px 0 24px; }
+  section { background: linear-gradient(135deg, var(--panel2), var(--panel)); border: 1.5px solid rgba(0, 212, 255, .45);
+    border-radius: 20px; padding: 20px; margin-bottom: 18px; box-shadow: 0 0 28px rgba(0, 212, 255, .18); }
+  h2 { margin: 0 0 4px; font-size: 22px; }
+  .build { color: var(--dim); font-size: 14px; margin: 0 0 16px; }
+  .btn { display: block; text-align: center; text-decoration: none; font-weight: 700; letter-spacing: .5px;
+    background: var(--primary); color: #001018; border-radius: 14px; padding: 16px; font-size: 19px; margin: 12px 0; }
+  .btn.second { background: transparent; color: var(--primary); border: 1.5px solid var(--primary); font-size: 16px; padding: 12px; }
+  ol { padding-left: 22px; margin: 8px 0; }
+  li { margin: 6px 0; }
+  .small { color: var(--dim); font-size: 14px; }
+  .small a { color: var(--primary); }
+  .step { font-weight: 700; color: var(--primary); margin: 14px 0 0; }
+  code { background: rgba(0, 0, 0, .35); border-radius: 6px; padding: 2px 6px; font-size: 14px; word-break: break-all; }
+</style>
+</head>
+<body>
+<main>
+  <h1>RPG LIFE</h1>
+  <p class="sub">Put it on your phone or computer: one button.</p>
+
+  <section id="android">
+    <h2>Android</h2>
+    <p class="build" id="android-build">&nbsp;</p>
+    <a class="btn" id="apk" href="#">DOWNLOAD RPG LIFE</a>
+    <ol>
+      <li>Tap <b>Download</b>, then open the file when it has come.</li>
+      <li>If the phone asks, let your browser install apps, then go back.</li>
+      <li>Tap <b>Install</b>.</li>
+    </ol>
+    <p class="small">After that RPG Life updates itself: when it says a new version is out, tap <b>Update now</b>.
+      <span id="older"></span></p>
+  </section>
+
+  <section id="iphone">
+    <h2>iPhone</h2>
+    <p class="build" id="iphone-build">&nbsp;</p>
+    <div id="iphone-ready">
+      <p class="step">1. Once: get SideStore</p>
+      <p class="small">Apple only lets a free app onto an iPhone through an app like SideStore. Setting it up takes
+        about 15 minutes with a computer, once. Its guide shows each step.</p>
+      <a class="btn second" href="https://sidestore.io">SIDESTORE'S GUIDE</a>
+      <p class="step">2. Then tap this on your iPhone</p>
+      <a class="btn" id="ipa" href="#">INSTALL RPG LIFE</a>
+      <p class="small">It opens SideStore, which installs RPG Life (keep LocalDevVPN connected). After that RPG Life
+        tells you when a new version is out, and SideStore installs it. A free app needs refreshing in SideStore every
+        7 days: SideStore does it by itself, and RPG Life reminds you if it has not.</p>
+      <p class="small">No SideStore? <a id="ipa-file" href="#">Download the iPhone file</a> and install it from a
+        computer with Sideloadly.</p>
+    </div>
+    <p class="small" id="iphone-soon" hidden>The iPhone version is on its way.</p>
+  </section>
+
+  <!-- 2026-12-20: "the link should include mac and windows and in my
+       e,periece for wi dows u have to download then extract the zip". The
+       installer first: nothing to extract, and a newer one installs over it. -->
+  <section id="windows">
+    <h2>Windows</h2>
+    <p class="build" id="windows-build">&nbsp;</p>
+    <div id="windows-ready">
+      <a class="btn" id="setup" href="#">DOWNLOAD FOR WINDOWS</a>
+      <ol>
+        <li>Open <b>RPG-Life-Setup.exe</b> from your Downloads when it has come.</li>
+        <li>If Windows says <b>"Windows protected your PC"</b>, click <b>More info</b>, then <b>Run anyway</b>.</li>
+        <li>Click <b>Next</b> until it is done. RPG Life opens, and it is in the Start menu.</li>
+      </ol>
+      <p class="small">New version out? RPG Life tells you: download the installer again and run it, and it installs over the old one.</p>
+      <p class="small">Rather not install? <a id="winzip" href="#">Download the zip</a>, then <b>extract it first</b>:
+        right-click it, <b>Extract All</b>, <b>Extract</b>. Open the folder that appears and double-click
+        <b>rpg_life.exe</b>. It will not run from inside the zip.</p>
+    </div>
+    <p class="small" id="windows-soon" hidden>The Windows version is on its way.</p>
+  </section>
+
+  <section id="mac">
+    <h2>Mac</h2>
+    <p class="build" id="mac-build">&nbsp;</p>
+    <div id="mac-ready">
+      <a class="btn" id="maczip" href="#">DOWNLOAD FOR MAC</a>
+      <ol>
+        <li>Open <b>RPG-Life-Mac.zip</b> from your Downloads: it unzips into <b>RPG Life</b>.</li>
+        <li>Drag <b>RPG Life</b> into <b>Applications</b>.</li>
+        <li>The first time, the Mac stops an app that is not from Apple's paid programme. Open <b>Terminal</b>, paste
+          <code>xattr -cr "/Applications/RPG Life.app"</code>, press Enter, then open RPG Life. (Or open it once,
+          press Done, then System Settings, Privacy &amp; Security, <b>Open Anyway</b>.)</li>
+      </ol>
+      <p class="small">New version out? RPG Life tells you: download it again and drag it into Applications over the old one.</p>
+    </div>
+    <p class="small" id="mac-soon" hidden>The Mac version is on its way.</p>
+  </section>
+
+  <p class="small" id="error" hidden>The newest version could not be read just now. Try again in a minute.</p>
+</main>
+<script>
+  // This device's own steps first. (An iPad says it is a Mac, but has a
+  // touch screen.)
+  const ua = navigator.userAgent;
+  const mine = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && 'ontouchend' in document) ? 'iphone'
+    : /Android/.test(ua) ? 'android' : /Windows/.test(ua) ? 'windows' : /Macintosh/.test(ua) ? 'mac' : 'android';
+  const main = document.querySelector('main');
+  main.insertBefore(document.getElementById(mine), main.querySelector('section'));
+  const abs = (path) => new URL(path, location.href).href;
+  // A computer's build: its downloads are the release's, by name.
+  const desktop = (build, id, files) => {
+    const ready = build && build.files;
+    document.getElementById(id + '-ready').hidden = !ready;
+    document.getElementById(id + '-soon').hidden = !!ready;
+    if (!ready) return;
+    document.getElementById(id + '-build').textContent = 'Newest: ' + build.label;
+    for (const [el, name] of files) {
+      const f = build.files[name];
+      if (f) document.getElementById(el).href = f.url;
+    }
+  };
+  fetch('update.json', { cache: 'no-store' })
+    .then((r) => r.json())
+    .then((m) => {
+      const apk = m.android && m.android['arm64-v8a'];
+      if (apk) {
+        document.getElementById('apk').href = abs(apk.path);
+        document.getElementById('android-build').textContent = 'Newest: ' + m.label;
+      }
+      const old = m.android && m.android['armeabi-v7a'];
+      if (old) {
+        document.getElementById('older').innerHTML = 'An older phone, and it will not install? <a href="' + abs(old.path) + '">Try this one</a>.';
+      }
+      const ios = m.ios;
+      if (ios && ios.ipa) {
+        const ipa = abs(ios.ipa.path);
+        document.getElementById('ipa').href = 'sidestore://install?url=' + ipa;
+        document.getElementById('ipa-file').href = ipa;
+        document.getElementById('iphone-build').textContent = 'Newest: ' + ios.label;
+      } else {
+        document.getElementById('iphone-ready').hidden = true;
+        document.getElementById('iphone-soon').hidden = false;
+      }
+      desktop(m.windows, 'windows', [['setup', 'RPG-Life-Setup.exe'], ['winzip', 'RPG-Life-Windows.zip']]);
+      desktop(m.macos, 'mac', [['maczip', 'RPG-Life-Mac.zip']]);
+    })
+    .catch(() => { document.getElementById('error').hidden = false; });
+</script>
+</body>
+</html>
