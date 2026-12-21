@@ -15,14 +15,14 @@ To install it by hand:
 - [rpg-life.apk](https://raw.githubusercontent.com/alborzsaadabadi-a11y/RPG_life-updates/main/android/202612210123/rpg-life.apk) (most phones, 62.7 MB)
 - [rpg-life-older-phones.apk](https://raw.githubusercontent.com/alborzsaadabadi-a11y/RPG_life-updates/main/android/202612210123/rpg-life-older-phones.apk) (older phones, 61.3 MB)
 
-## iPhone: 21 Dec 00:56 UTC · a682f10
+## iPhone: 21 Dec 01:28 UTC · d0b0f32
 
-Multiplayer games have their own battle music: a count that lands on GO, a darker, faster fight, and a final that takes over at the end.
+Goal trees: finish one and start another. A tidier General page, roomier hexagons, a new icon, a calmer start, and smaller Harley and Luna in the shop.
 
 With **SideStore** (or AltStore) on the iPhone, RPG Life offers each new build in a pop-up:
 tap **Update now** and SideStore downloads it and installs it, no computer needed.
 
-By hand: [RPG-Life-iPhone.ipa](https://raw.githubusercontent.com/alborzsaadabadi-a11y/RPG_life-updates/main/ios/202612210056/RPG-Life-iPhone.ipa) (79.2 MB), installed from a
+By hand: [RPG-Life-iPhone.ipa](https://raw.githubusercontent.com/alborzsaadabadi-a11y/RPG_life-updates/main/ios/202612210128/RPG-Life-iPhone.ipa) (78.8 MB), installed from a
 computer with Sideloadly and your Apple ID, or saved to Files on the iPhone and added in
 SideStore or AltStore (My Apps, **+**).
 
