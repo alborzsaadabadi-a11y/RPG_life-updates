@@ -25,19 +25,19 @@
     }
   },
   "windows": {
-    "build": "a682f10.202612210057",
-    "label": "21 Dec 00:57 UTC · a682f10",
-    "notes": "Multiplayer games have their own battle music: a count that lands on GO, a darker, faster fight, and a final that takes over at the end.",
+    "build": "d0b0f32.202612210129",
+    "label": "21 Dec 01:29 UTC · d0b0f32",
+    "notes": "Goal trees: finish one and start another. A tidier General page, roomier hexagons, a new icon, a calmer start, and smaller Harley and Luna in the shop.",
     "files": {
       "RPG-Life-Setup.exe": {
         "url": "https://github.com/alborzsaadabadi-a11y/RPG_life-updates/releases/download/windows/RPG-Life-Setup.exe",
-        "size": 74551621,
-        "sha256": "37880a224d7ee8d27b66df2b0604cd83ccef34a37b6a0343937867befbc15fd6"
+        "size": 74444924,
+        "sha256": "91e1aa8a84eec2d526a0b0220c327c3da052bfcd6680756800920f1783685684"
       },
       "RPG-Life-Windows.zip": {
         "url": "https://github.com/alborzsaadabadi-a11y/RPG_life-updates/releases/download/windows/RPG-Life-Windows.zip",
-        "size": 91153540,
-        "sha256": "b25c26f12acb6aab0fc826edf2f016f3de20e04f2fb85e7be8dce72f714c31f5"
+        "size": 91097257,
+        "sha256": "672a8394b2e8197ed80f3cd32166d12a04d86fd22f3ae79ac21e0bec975b1f87"
       }
     }
   },

@@ -26,11 +26,11 @@ By hand: [RPG-Life-iPhone.ipa](https://raw.githubusercontent.com/alborzsaadabadi
 computer with Sideloadly and your Apple ID, or saved to Files on the iPhone and added in
 SideStore or AltStore (My Apps, **+**).
 
-## Windows: 21 Dec 00:57 UTC · a682f10
+## Windows: 21 Dec 01:29 UTC · d0b0f32
 
-Multiplayer games have their own battle music: a count that lands on GO, a darker, faster fight, and a final that takes over at the end.
+Goal trees: finish one and start another. A tidier General page, roomier hexagons, a new icon, a calmer start, and smaller Harley and Luna in the shop.
 
-- [RPG-Life-Setup.exe](https://github.com/alborzsaadabadi-a11y/RPG_life-updates/releases/download/windows/RPG-Life-Setup.exe) (71.1 MB)
+- [RPG-Life-Setup.exe](https://github.com/alborzsaadabadi-a11y/RPG_life-updates/releases/download/windows/RPG-Life-Setup.exe) (71.0 MB)
 - [RPG-Life-Windows.zip](https://github.com/alborzsaadabadi-a11y/RPG_life-updates/releases/download/windows/RPG-Life-Windows.zip) (86.9 MB)
 
 The page above says what to do with each.
