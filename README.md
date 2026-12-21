@@ -35,11 +35,11 @@ Goal trees: finish one and start another. A tidier General page, roomier hexagon
 
 The page above says what to do with each.
 
-## Mac: 21 Dec 00:56 UTC · a682f10
+## Mac: 21 Dec 01:29 UTC · d0b0f32
 
-Multiplayer games have their own battle music: a count that lands on GO, a darker, faster fight, and a final that takes over at the end.
+Goal trees: finish one and start another. A tidier General page, roomier hexagons, a new icon, a calmer start, and smaller Harley and Luna in the shop.
 
-- [RPG-Life-Mac.zip](https://github.com/alborzsaadabadi-a11y/RPG_life-updates/releases/download/macos/RPG-Life-Mac.zip) (99.7 MB)
+- [RPG-Life-Mac.zip](https://github.com/alborzsaadabadi-a11y/RPG_life-updates/releases/download/macos/RPG-Life-Mac.zip) (99.4 MB)
 
 The page above says what to do with each.
 

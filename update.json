@@ -42,14 +42,14 @@
     }
   },
   "macos": {
-    "build": "a682f10.202612210056",
-    "label": "21 Dec 00:56 UTC · a682f10",
-    "notes": "Multiplayer games have their own battle music: a count that lands on GO, a darker, faster fight, and a final that takes over at the end.",
+    "build": "d0b0f32.202612210129",
+    "label": "21 Dec 01:29 UTC · d0b0f32",
+    "notes": "Goal trees: finish one and start another. A tidier General page, roomier hexagons, a new icon, a calmer start, and smaller Harley and Luna in the shop.",
     "files": {
       "RPG-Life-Mac.zip": {
         "url": "https://github.com/alborzsaadabadi-a11y/RPG_life-updates/releases/download/macos/RPG-Life-Mac.zip",
-        "size": 104570953,
-        "sha256": "af73f8f32a1681d8b73599023b8551cfb37d7b6f5bbdce65af19ba7bca711c78"
+        "size": 104223483,
+        "sha256": "e3022dc11a683a88ef87cf8032f57a3b0b8c1ed64518a2424694f080bd3f2d99"
       }
     }
   }
