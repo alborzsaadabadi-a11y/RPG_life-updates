@@ -1,0 +1,165 @@
+# THE IPHONE APP, BUILT HERE (2026-12-20: "it needs to work on iphone as
+# well").
+#
+# This repository holds RPG Life's builds and nothing else; the code is in a
+# private repository. An iPhone app can only be built on a Mac, and GitHub's
+# Macs are free for a public repository like this one, so the iPhone app is
+# built here: a cloud session writes the commit it wants into ios-build.txt
+# (tool/release/publish_update.py --build-iphone) and starts this by hand
+# (workflow_dispatch: a push that replaces the history does not count as
+# changing the file), and this builds that commit and publishes it here
+# (publish_update.py --from-workflow --ipa), so the iPhones' pop-up offers
+# it.
+#
+# Reading the private code needs one secret, SOURCE_TOKEN: a fine-grained
+# token that can read RPG_life's contents and nothing else.
+#
+# The steps are the app repository's own iPhone build (.github/workflows/
+# apple.yml): Apple's music, then `flutter build ios --no-codesign`, the app
+# zipped as an .ipa. Unsigned: SideStore, AltStore or Sideloadly signs it
+# with the phone's own Apple ID.
+#
+# Put here by publish_update.py from the app's repository
+# (tool/release/builds_repo/iphone.yml): change it there.
+name: iPhone build
+
+on:
+  push:
+    branches: [main]
+    paths: [ios-build.txt]
+  workflow_dispatch:
+
+# One at a time, none dropped: a run asked for while one builds waits.
+concurrency:
+  group: iphone
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: macos-latest
+    timeout-minutes: 60
+
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: builds
+
+      - name: What to build
+        id: want
+        env:
+          HAS_TOKEN: ${{ secrets.SOURCE_TOKEN != '' }}
+        run: |
+          sha=$(sed -n 1p builds/ios-build.txt | tr -cd '0-9a-f')
+          if [ ${#sha} -ne 40 ]; then
+            echo "::error::ios-build.txt's first line is not a whole commit."
+            exit 1
+          fi
+          echo "sha=$sha" >> "$GITHUB_OUTPUT"
+          built=$(python3 -c "import json; print(json.load(open('builds/update.json', encoding='utf-8')).get('ios', {}).get('build', '').split('.')[0])" 2>/dev/null || true)
+          if [ -n "$built" ] && [ "${sha#"$built"}" != "$sha" ]; then
+            echo "Commit $sha is already the iPhone's build: nothing to do."
+            echo "skip=1" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          if [ "$HAS_TOKEN" != "true" ]; then
+            echo "::error::Add the SOURCE_TOKEN secret (Settings, Secrets and variables, Actions): a fine-grained token that can read alborzsaadabadi-a11y/RPG_life's contents."
+            exit 1
+          fi
+
+      # SOURCE_TOKEN TRIED FIRST: a checkout it may not do says only "403"
+      # (2026-12-20, three times over), so this says which setting is
+      # missing. It prints status codes only, never the token, nor the names
+      # of anything else the token sees: this repository's logs are public.
+      - name: Can SOURCE_TOKEN read the code
+        if: steps.want.outputs.skip != '1'
+        env:
+          TOKEN: ${{ secrets.SOURCE_TOKEN }}
+          WANT: ${{ steps.want.outputs.sha }}
+        run: |
+          api() {
+            curl -s -o /dev/null -w '%{http_code}' -H "Authorization: Bearer $TOKEN" \
+              -H 'Accept: application/vnd.github+json' "https://api.github.com/$1"
+          }
+          me=$(api user)
+          repo=$(api repos/alborzsaadabadi-a11y/RPG_life)
+          files=$(api "repos/alborzsaadabadi-a11y/RPG_life/contents/pubspec.yaml?ref=$WANT")
+          echo "The token: $me. RPG_life: $repo. Its files: $files."
+          if [ "$me" = 401 ]; then
+            echo "::error::SOURCE_TOKEN does not work: deleted, expired, or pasted with a space or a line break. Make a new token and update the secret."
+            exit 1
+          fi
+          if [ "$repo" != 200 ]; then
+            echo "::error::SOURCE_TOKEN cannot see RPG_life ($repo): on the token's page, Repository access must be Only select repositories, with RPG_life ticked."
+            exit 1
+          fi
+          if [ "$files" != 200 ]; then
+            echo "::error::SOURCE_TOKEN sees RPG_life but may not read its files ($files): give the token Contents: Read-only."
+            exit 1
+          fi
+
+      - uses: actions/checkout@v4
+        if: steps.want.outputs.skip != '1'
+        with:
+          repository: alborzsaadabadi-a11y/RPG_life
+          ref: ${{ steps.want.outputs.sha }}
+          token: ${{ secrets.SOURCE_TOKEN }}
+          path: src
+          persist-credentials: false
+
+      - uses: subosito/flutter-action@v2
+        if: steps.want.outputs.skip != '1'
+        with:
+          flutter-version: '3.47.7'
+          channel: stable
+          cache: true
+
+      # MUSIC APPLE CAN PLAY: AVFoundation has no Ogg Vorbis, so each .ogg
+      # gets an AAC .m4a beside it (lib/core/audio/music.dart, audioAsset).
+      - name: Music for Apple
+        if: steps.want.outputs.skip != '1'
+        working-directory: src
+        run: |
+          brew install ffmpeg >/dev/null
+          for f in assets/audio/*.ogg; do
+            ffmpeg -hide_banner -loglevel error -y -i "$f" -c:a aac -b:a 160k "${f%.ogg}.m4a"
+          done
+
+      # WHICH BUILD THIS IS (lib/core/build_info.dart): the commit and the
+      # minute, as the phones' builds are stamped. The pop-up compares it.
+      - name: iPhone
+        if: steps.want.outputs.skip != '1'
+        working-directory: src
+        run: |
+          STAMP="$(git rev-parse --short HEAD).$(date -u '+%Y%m%d%H%M')"
+          echo "STAMP=$STAMP" >> "$GITHUB_ENV"
+          flutter pub get
+          flutter build ios --release --no-codesign --dart-define=RPG_BUILD=$STAMP
+          mkdir -p ../ipa/Payload
+          cp -R build/ios/iphoneos/Runner.app ../ipa/Payload/
+          (cd ../ipa && zip -qr ../RPG-Life-iPhone.ipa Payload)
+          ls -lh ../RPG-Life-iPhone.ipa
+
+      - name: Publish
+        if: steps.want.outputs.skip != '1'
+        working-directory: builds
+        env:
+          WANT: ${{ steps.want.outputs.sha }}
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          for try in 1 2 3; do
+            python3 -I ../src/tool/release/publish_update.py --repo-dir . --from-workflow \
+              --ios-stamp "$STAMP" --ios-notes "$(sed -n 2p ios-build.txt)" --ipa ../RPG-Life-iPhone.ipa
+            if git push origin HEAD:main; then exit 0; fi
+            # Another build was published meanwhile: start again from it.
+            git fetch -q origin main
+            git reset -q --hard origin/main
+            if [ "$(sed -n 1p ios-build.txt | tr -cd '0-9a-f')" != "$WANT" ]; then
+              echo "A newer commit is asked for now: its own run publishes it."
+              exit 0
+            fi
+          done
+          exit 1

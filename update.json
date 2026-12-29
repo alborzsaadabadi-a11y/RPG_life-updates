@@ -1,0 +1,56 @@
+{
+  "build": "d0b0f32.202612210123",
+  "label": "21 Dec 01:23 UTC · d0b0f32",
+  "notes": "Goal trees: finish one and start another. A tidier General page, roomier hexagons, a new icon, a calmer start, and smaller Harley and Luna in the shop.",
+  "android": {
+    "arm64-v8a": {
+      "path": "android/202612210123/rpg-life.apk",
+      "size": 65776778,
+      "sha256": "7e61232ecf9aee990db772366f6f89f0e107ce7ef6542d1b04b1e2b49724e5d0"
+    },
+    "armeabi-v7a": {
+      "path": "android/202612210123/rpg-life-older-phones.apk",
+      "size": 64235258,
+      "sha256": "fba5dde0c5ed0e2fda2c639ef9865d7f1224410e238c985352d7dbb7c2ac3439"
+    }
+  },
+  "ios": {
+    "build": "d0b0f32.202612210128",
+    "label": "21 Dec 01:28 UTC · d0b0f32",
+    "notes": "Goal trees: finish one and start another. A tidier General page, roomier hexagons, a new icon, a calmer start, and smaller Harley and Luna in the shop.",
+    "ipa": {
+      "path": "ios/202612210128/RPG-Life-iPhone.ipa",
+      "size": 82627374,
+      "sha256": "79eb4e1c414b92432bcdbc4ab7da33f30aed64952e3abbc175a368068a4fcccc"
+    }
+  },
+  "windows": {
+    "build": "d0b0f32.202612210129",
+    "label": "21 Dec 01:29 UTC · d0b0f32",
+    "notes": "Goal trees: finish one and start another. A tidier General page, roomier hexagons, a new icon, a calmer start, and smaller Harley and Luna in the shop.",
+    "files": {
+      "RPG-Life-Setup.exe": {
+        "url": "https://github.com/alborzsaadabadi-a11y/RPG_life-updates/releases/download/windows/RPG-Life-Setup.exe",
+        "size": 74444924,
+        "sha256": "91e1aa8a84eec2d526a0b0220c327c3da052bfcd6680756800920f1783685684"
+      },
+      "RPG-Life-Windows.zip": {
+        "url": "https://github.com/alborzsaadabadi-a11y/RPG_life-updates/releases/download/windows/RPG-Life-Windows.zip",
+        "size": 91097257,
+        "sha256": "672a8394b2e8197ed80f3cd32166d12a04d86fd22f3ae79ac21e0bec975b1f87"
+      }
+    }
+  },
+  "macos": {
+    "build": "d0b0f32.202612210129",
+    "label": "21 Dec 01:29 UTC · d0b0f32",
+    "notes": "Goal trees: finish one and start another. A tidier General page, roomier hexagons, a new icon, a calmer start, and smaller Harley and Luna in the shop.",
+    "files": {
+      "RPG-Life-Mac.zip": {
+        "url": "https://github.com/alborzsaadabadi-a11y/RPG_life-updates/releases/download/macos/RPG-Life-Mac.zip",
+        "size": 104223483,
+        "sha256": "e3022dc11a683a88ef87cf8032f57a3b0b8c1ed64518a2424694f080bd3f2d99"
+      }
+    }
+  }
+}
