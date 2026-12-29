@@ -26,12 +26,12 @@ By hand: [RPG-Life-iPhone.ipa](https://raw.githubusercontent.com/alborzsaadabadi
 computer with Sideloadly and your Apple ID, or saved to Files on the iPhone and added in
 SideStore or AltStore (My Apps, **+**).
 
-## Windows: 21 Dec 01:29 UTC · d0b0f32
+## Windows: 29 Dec 18:08 UTC · 1bd1417
 
-Goal trees: finish one and start another. A tidier General page, roomier hexagons, a new icon, a calmer start, and smaller Harley and Luna in the shop.
+Windows: RPG Life now brings the Microsoft files it needs, so it starts on every PC.
 
-- [RPG-Life-Setup.exe](https://github.com/alborzsaadabadi-a11y/RPG_life-updates/releases/download/windows/RPG-Life-Setup.exe) (71.0 MB)
-- [RPG-Life-Windows.zip](https://github.com/alborzsaadabadi-a11y/RPG_life-updates/releases/download/windows/RPG-Life-Windows.zip) (86.9 MB)
+- [RPG-Life-Setup.exe](https://github.com/alborzsaadabadi-a11y/RPG_life-updates/releases/download/windows/RPG-Life-Setup.exe) (71.5 MB)
+- [RPG-Life-Windows.zip](https://github.com/alborzsaadabadi-a11y/RPG_life-updates/releases/download/windows/RPG-Life-Windows.zip) (87.6 MB)
 
 The page above says what to do with each.
 

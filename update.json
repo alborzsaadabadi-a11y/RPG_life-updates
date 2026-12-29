@@ -25,19 +25,19 @@
     }
   },
   "windows": {
-    "build": "d0b0f32.202612210129",
-    "label": "21 Dec 01:29 UTC · d0b0f32",
-    "notes": "Goal trees: finish one and start another. A tidier General page, roomier hexagons, a new icon, a calmer start, and smaller Harley and Luna in the shop.",
+    "build": "1bd1417.202612291808",
+    "label": "29 Dec 18:08 UTC · 1bd1417",
+    "notes": "Windows: RPG Life now brings the Microsoft files it needs, so it starts on every PC.",
     "files": {
       "RPG-Life-Setup.exe": {
         "url": "https://github.com/alborzsaadabadi-a11y/RPG_life-updates/releases/download/windows/RPG-Life-Setup.exe",
-        "size": 74444924,
-        "sha256": "91e1aa8a84eec2d526a0b0220c327c3da052bfcd6680756800920f1783685684"
+        "size": 74935970,
+        "sha256": "ca6d0a1e1ee1aed382a335bed7120b8ff14dcc4433bf368f21ea09b85da9d633"
       },
       "RPG-Life-Windows.zip": {
         "url": "https://github.com/alborzsaadabadi-a11y/RPG_life-updates/releases/download/windows/RPG-Life-Windows.zip",
-        "size": 91097257,
-        "sha256": "672a8394b2e8197ed80f3cd32166d12a04d86fd22f3ae79ac21e0bec975b1f87"
+        "size": 91869082,
+        "sha256": "46982287a00bf025baaaf4c1f9ac4138cf75ba559f4ac677ae9904c97a109715"
       }
     }
   },
